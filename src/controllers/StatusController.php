@@ -39,6 +39,8 @@ class StatusController extends Controller
             Craft::$app->getPlugins()->getAllPlugins(),
             fn (PluginInterface $plugin) =>
             (object) [
+                'handle' => $plugin->id,
+                'packageName' => $plugin->packageName ?? null,
                 'name' => $plugin->name,
                 'description' => $plugin->description,
                 'version' => $plugin->version,
